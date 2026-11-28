@@ -29,6 +29,7 @@ TABLE_NAMES = [
 
 
 async def update_username_in_dbs(bot: discord.Client, user_id: int, new_username: str):
+    incomplete = False
     async with bot.pg_pool.acquire() as conn:
         for table in TABLE_NAMES:
             try:
@@ -37,16 +38,31 @@ async def update_username_in_dbs(bot: discord.Client, user_id: int, new_username
                     new_username,
                     user_id,
                 )
-            except Exception as e:
+            except asyncpg.UndefinedTableError as e:
+                incomplete = True
+                if await conn.fetchval("SELECT to_regclass($1)", table) is None:
+                    pretty_log(
+                        tag="warn",
+                        message=f"Skipped username update for user {user_id}: table '{table}' does not exist",
+                    )
+                else:
+                    pretty_log(
+                        tag="error",
+                        message=f"Failed to update username for user {user_id} in table '{table}': {e}",
+                        include_trace=True,
+                    )
+            except asyncpg.PostgresError as e:
+                incomplete = True
                 pretty_log(
                     tag="error",
                     message=f"Failed to update username for user {user_id} in table '{table}': {e}",
                     include_trace=True,
                 )
-    pretty_log(
-        tag="info",
-        message=f"Updated username for user {user_id} to '{new_username}' in all relevant database tables",
-    )
+    if not incomplete:
+        pretty_log(
+            tag="info",
+            message=f"Updated username for user {user_id} to '{new_username}' in all relevant database tables",
+        )
 
 
 async def remove_user_from_dbs(bot: discord.Client, user_id: int):
