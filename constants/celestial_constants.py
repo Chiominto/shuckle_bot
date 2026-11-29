@@ -209,7 +209,9 @@ class CELESTIAL_ROLES:
 #       CELESTIAL_EMOJIS
 # 💦☁────────────────────────────────────────────💦☁
 class CELESTIAL_EMOJIS:
-
+    panda_pumpkin = "<:panda_pumpkin:1573238284442800189>"
+    panda_eww = "<:panda:1573357967082913862>"
+    peepo_drink = "<:PeepoDrinkin_1576033595393450155:1576033617124139172>"
     lordfry = "<:LordFry:1490453099008102410>"
     sparkles = "<a:sparkles:1492709079108288574>"
     snorlax_coin = "<:snorlax_coin:1492785677518114906>"

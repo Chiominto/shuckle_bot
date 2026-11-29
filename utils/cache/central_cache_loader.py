@@ -8,6 +8,7 @@ from .celestial_members_cache import load_celestial_members_cache
 from .ping_message_id_cache import load_ping_message_id_cache
 from .webhook_url_cache import load_webhook_url_cache
 from .active_wb_cache import load_active_wb_cache
+from .afk_user_cache import load_afk_cache
 
 async def load_all_cache(bot: discord.Client):
     """
@@ -29,6 +30,9 @@ async def load_all_cache(bot: discord.Client):
 
         # Load Active WB Cache
         await load_active_wb_cache(bot)
+
+        # Load AFK User Cache
+        await load_afk_cache(bot)
 
     except Exception as e:
         pretty_log(

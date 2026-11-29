@@ -78,3 +78,19 @@ active_wb_cache: dict[str, dict[str, int | str]] = {}
 #     "wb_timestamp": int,
 # },
 # }
+
+
+# 💜────────────────────────────────────────────
+#       🟣 AFK User Cache 🌸
+# 💜────────────────────────────────────────────
+AFK_CACHE: dict[int, dict] = {}
+# Structure:
+# {
+#   user_id: {
+#       "user_id": ..,
+#       "user_name": ..,
+#       "reason": ..,
+#       "started_at": ..
+#   },
+#   ...
+# }

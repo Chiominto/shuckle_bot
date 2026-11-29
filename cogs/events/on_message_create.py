@@ -15,6 +15,7 @@ from constants.celestial_constants import (
     KHY_USER_ID,
     POKEMEOW_APPLICATION_ID,
 )
+from utils.listener_func.afk import afk_reply_on_mention
 from utils.listener_func.auto_wb_spawn import (
     check_cc_bump_reminder,
     check_cc_other_wb_reminder,
@@ -145,6 +146,17 @@ class MessageCreateListener(commands.Cog):
         if not guild:
             return  # Skip
 
+        # ————————————————————————————————
+        # 🐢 AFK Reply on Mention
+        # ————————————————————————————————
+        try:
+            await afk_reply_on_mention(message)
+        except Exception as afk_e:
+            pretty_log(
+                "error",
+                f"AFK reply failed for message {message.id}: {afk_e}",
+                label="⚠️ AFK ERROR",
+            )
         # ————————————————————————————————
         # 🐢 Market Snipe Filter
         # ————————————————————————————————
