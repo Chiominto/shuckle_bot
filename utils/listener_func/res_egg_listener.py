@@ -36,6 +36,7 @@ RARE_EGG_EXCLUSIVES = [
     "nickit",
 ]
 SUPER_RARE_EGG_EXCLUSIVE = ["carbink", "mimikyu"]
+LEGENDARY_EGG_EXCLUSIVE = ["victini", "manaphy", "phione"]
 
 
 def extract_hatch_info(message: str) -> dict | None:
@@ -84,6 +85,7 @@ async def handle_res_egg_hatch(bot: discord.Client, message: discord.Message):
     if (
         hatched_mon.lower() not in RARE_EGG_EXCLUSIVES
         and hatched_mon.lower() not in SUPER_RARE_EGG_EXCLUSIVE
+        and hatched_mon.lower() not in LEGENDARY_EGG_EXCLUSIVE
         and "shiny" not in hatched_mon.lower()
         and "golden" not in hatched_mon.lower()
     ):
@@ -94,6 +96,8 @@ async def handle_res_egg_hatch(bot: discord.Client, message: discord.Message):
         display_name = f"{Emojis.Rare} {hatched_mon.title()}"
     elif hatched_mon.lower() in SUPER_RARE_EGG_EXCLUSIVE:
         display_name = f"{Emojis.Super_Rare} {hatched_mon.title()}"
+    elif hatched_mon.lower() in LEGENDARY_EGG_EXCLUSIVE:
+        display_name = f"{Emojis.Legendary} {hatched_mon.title()}"
     elif "shiny" in hatched_mon.lower():
         # Remove Shiny from the name for display
         clean_name = hatched_mon.lower().replace("shiny", "").strip()
