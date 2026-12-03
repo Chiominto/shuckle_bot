@@ -13,7 +13,7 @@ TABLE_NAMES = [
     "user_alerts",
     "watering_can",
     "factions",
-    "pokemeow_timer",
+    "pokemeow_timers",
     "server_cooldowns",
     "server_currency",
     "snipe_ga_wins",
