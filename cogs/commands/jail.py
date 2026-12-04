@@ -138,7 +138,7 @@ class JailCommands(commands.Cog):
             if log_channel:
                 await send_webhook(
                     bot=self.bot,
-                    channel_id=MOD_LOG_CHANNEL_ID,
+                    channel=log_channel,
                     embed=log_embed,
                 )
                 pretty_log(
