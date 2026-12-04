@@ -36,12 +36,14 @@ BASE_DENIED = {
 # === 👤 Member Permissions ===
 MEMBER_PERMISSIONS = {
     **BASE_ALLOWED,
-    **BASE_DENIED
+    **BASE_DENIED,
+    "send_messages": None,
 }
 
 # === 💎 VIP Member Permissions (Extra: public thread creation) ===
 VIP_MEMBER_PERMISSIONS = {
     **BASE_ALLOWED,
+    "send_messages": None,
     "create_public_threads": True,
     **{k: v for k, v in BASE_DENIED.items() if k != "create_public_threads"}
 }

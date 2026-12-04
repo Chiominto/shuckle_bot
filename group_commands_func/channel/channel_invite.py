@@ -12,6 +12,7 @@ from utils.functions.webhook_func import send_server_log
 from utils.logs.pretty_log import pretty_log
 from utils.functions.pretty_defer import pretty_defer
 
+
 async def channel_invite_func(
     bot: commands.Bot, interaction: discord.Interaction, member: discord.Member
 ):
