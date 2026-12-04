@@ -19,6 +19,7 @@ CC_WB_SPAWN_CHANNEL_ID = 1570719349915000942
 #       CELESTIAL_TEXT_CHANNELS
 # 💦☁────────────────────────────────────────────💦☁
 class CELESTIAL_TEXT_CHANNELS:
+    jail = 1577971985601003621
     wb_spawn = 1570715343481999390
     stellar_flex = 1502797917004759294
     clan_guide = 1493874658347450441

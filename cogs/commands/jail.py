@@ -26,6 +26,7 @@ from utils.logs.pretty_log import pretty_log
 JAIL_ROLE_ID = CELESTIAL_ROLES.prisoner
 MOD_LOG_CHANNEL_ID = CELESTIAL_TEXT_CHANNELS.server_logs
 PUBLIC_ANNOUNCE_CHANNEL_ID = CELESTIAL_TEXT_CHANNELS.off_topic
+JAIL_CHANNEL_ID = CELESTIAL_TEXT_CHANNELS.jail
 
 
 # ──────────────────────────────
@@ -152,7 +153,7 @@ class JailCommands(commands.Cog):
             public_embed = discord.Embed(
                 title="⛓️ Someone's been jailed...",
                 description=(
-                    f"{member.mention} has been placed in jail for **{duration}**.\n"
+                    f"{member.mention} has been placed in <#{JAIL_CHANNEL_ID}> for **{duration}**.\n"
                     f"Let this be a reminder to follow the rules. 😌\n"
                     f"**Reason:** {reason}"
                 ),
