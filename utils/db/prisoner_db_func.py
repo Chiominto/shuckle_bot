@@ -54,7 +54,7 @@ async def check_if_bailable(bot, user_id: int) -> bool | None:
         )
         if row is None:
             pretty_log(
-                tag="warn",
+                tag="info",
                 message=f"No prisoner found for {user_id} when checking bailable status.",
                 label="🪓 Prisoner DB",
             )
@@ -75,7 +75,7 @@ async def remove_prisoner(bot, user_id: int) -> bool:
         result = await conn.execute("DELETE FROM prisoners WHERE user_id = $1", user_id)
         removed = result.endswith("1")
         pretty_log(
-            tag="success" if removed else "warn",
+            tag="success" if removed else "info",
             message=(
                 f"Prisoner removed: {user_id}"
                 if removed
