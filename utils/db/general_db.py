@@ -23,8 +23,8 @@ TABLE_NAMES = [
     "user_wb_ping",
     "utilities",
     "watering_can",
-    "weekly_goal_tracker"
-
+    "weekly_goal_tracker",
+    "expiry_roles",
 ]
 
 

@@ -3,6 +3,7 @@ import asyncio
 from discord.ext import commands
 
 # 🧹 Import your scheduled tasks
+from utils.background_tasks.central_loop_tasks.expiry_roles_chacker import check_and_remove_expired_roles
 from utils.background_tasks.central_loop_tasks.shiny_bonus_checker import check_and_handle_expired_shiny_bonus
 from utils.background_tasks.central_loop_tasks.spooky_hour_checker import check_and_handle_spooky_hour_expiry
 from utils.logs.pretty_log import pretty_log
@@ -52,6 +53,9 @@ class CentralLoop(commands.Cog):
                 # 🕒 Check if Spooky Hour has expired
                 await check_and_handle_spooky_hour_expiry(bot=self.bot)
 
+                # ⛓️ Remove expired jail roles
+                await check_and_remove_expired_roles(bot=self.bot)
+
             except Exception as e:
                 pretty_log(
                     "error",
@@ -79,5 +83,6 @@ async def setup(bot: commands.Bot):
     print("  ─────────────────────────────────────────────")
     print("  ✅ 💎  shiny_bonus_checker")
     print("  ✅ 🕒  spooky_hour_checker")
+    print("  ✅ ⛓️  expiry_roles_checker")
     print("  🧭 CentralLoop ticking every 60 seconds!")
     print("  ─────────────────────────────────────────────\n")

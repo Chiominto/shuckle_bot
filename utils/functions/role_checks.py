@@ -15,6 +15,8 @@ class OwnerCoownerCheckFailure(app_commands.CheckFailure):
 class StaffCheckFailure(app_commands.CheckFailure):
     pass
 
+class StaffAndCelestialEnforcerCheckFailure(app_commands.CheckFailure):
+    pass
 
 # 🌸──────────────────────────────────────────────────────
 # 🐾💫 Cute Error Messages by Server — Cottagecore Style 💫🌿
@@ -22,6 +24,7 @@ class StaffCheckFailure(app_commands.CheckFailure):
 ERROR_MESSAGES = {
     "staff": "Only staff members can use this command. If you think this is a mistake, please contact the server staff.",
     "owner_coowner": "Only the server owner and co-owner can use this command. If you think this is a mistake, please contact the server staff.",
+    "staff_and_celestial_enforcer": "Only staff members and celestial enforcers can use this command. If you think this is a mistake, please contact the server staff.",
 }
 
 
@@ -57,6 +60,21 @@ def owner_and_co_owner_only():
             or has_role(interaction.user.roles, CELESTIAL_ROLES.co_owner)
         ):
             raise OwnerCoownerCheckFailure(ERROR_MESSAGES["owner_coowner"])
+        return True
+
+    return app_commands.check(predicate)
+
+
+def staff_and_celestial_enforcer_only():
+    async def predicate(interaction: discord.Interaction):
+        # Allow khy (user id: 952071312124313611)
+        if getattr(interaction.user, "id", None) == KHY_USER_ID:
+            return True
+        if not (
+            has_role(interaction.user.roles, CELESTIAL_ROLES.staff)
+            or has_role(interaction.user.roles, CELESTIAL_ROLES.celestial_enforcer)
+        ):
+            raise StaffAndCelestialEnforcerCheckFailure(ERROR_MESSAGES["staff_and_celestial_enforcer"])
         return True
 
     return app_commands.check(predicate)

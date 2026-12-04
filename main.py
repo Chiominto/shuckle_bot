@@ -27,17 +27,22 @@ set_bot(bot)
 # ❀───────────────────────────────❀
 @bot.tree.error
 async def on_app_command_error(interaction, error):
-    from utils.functions.role_checks import OwnerCoownerCheckFailure, StaffCheckFailure
+    from utils.functions.role_checks import OwnerCoownerCheckFailure, StaffCheckFailure, StaffAndCelestialEnforcerCheckFailure
 
     if isinstance(error, OwnerCoownerCheckFailure):
         await interaction.response.send_message(str(error), ephemeral=True)
+
     elif isinstance(error, StaffCheckFailure):
+        await interaction.response.send_message(str(error), ephemeral=True)
+
+    elif isinstance(error, StaffAndCelestialEnforcerCheckFailure):
         await interaction.response.send_message(str(error), ephemeral=True)
 
     elif isinstance(error, app_commands.CheckFailure):
         await interaction.response.send_message(
             "You don't have permission to use this command.", ephemeral=True
         )
+
     else:
         await interaction.response.send_message("An error occurred.", ephemeral=True)
     pretty_log(

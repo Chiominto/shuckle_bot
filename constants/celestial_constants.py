@@ -87,6 +87,7 @@ class CELESTIAL_TEXT_CHANNELS:
     battle_unlocks = 1490876557219332146
     waterstate_monitor = 1490888139986833489
     news = 1491351198455042129
+    jail = 1577971985601003621
 
 
 # 💦☁────────────────────────────────────────────💦☁
@@ -119,6 +120,7 @@ class CELESTIAL_CATEGORIES:
 #       CELESTIAL_ROLES
 # 💦☁────────────────────────────────────────────💦☁
 class CELESTIAL_ROLES:
+    celestial_enforcer = 1577487435305320620
     wb_spawn = 1570715619580452884
     spooky_hour = 1558015988509704232
     snipe_giveaways = 1539220238657134654
@@ -146,7 +148,7 @@ class CELESTIAL_ROLES:
     co_owner = 1490509552079212594
     helper = 1490509049140347082
     staff = 1492431851573481533
-    muted = 1490468193268011069
+    prisoner = 1490468193268011069
     founders_ = 1490176919650701373
     shucklehub = 1491046285858312312
     celestialnova_ = 1490424806179471361

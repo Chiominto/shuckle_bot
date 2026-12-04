@@ -9,9 +9,11 @@ from utils.db.celestial_members_db import (
     remove_celestial_member,
 )
 from utils.db.temp_roles_db import delete_temp_role
+from utils.db.prisoner_db_func import remove_prisoner
 from utils.functions.server_booster_handler import handle_server_booster_role_remove
 from utils.functions.webhook_func import send_server_log, send_webhook
 from utils.logs.pretty_log import pretty_log
+from utils.db.expiry_roles_db import remove_expiry_role
 
 TEMP_ROLE_IDS = [
     CELESTIAL_ROLES.coin_saver,
@@ -70,6 +72,16 @@ async def handle_role_remove(
                     "info",
                     f"Removed Celestial nova role from {member.name} ({member.id}) and deleted from database.",
                 )
+    # ————————————————————————————————
+    # 🩵 Prisoner Role Remove
+    # ————————————————————————————————
+    if role_id == CELESTIAL_ROLES.prisoner:
+        await remove_expiry_role(
+            bot=bot,
+            user_id=member.id,
+            role_id=role_id,
+        )
+        await remove_prisoner(bot, member.id)
 
     # ————————————————————————————————
     # 🩵 Role Removal Logging
